@@ -1,7 +1,8 @@
 [project]
 name = "home-assistant-eppma-calculations"
 version = "0.0.1"
-requires-python = ">=3.12,<3.13"
+# Renovate keeps this at the version Home Assistant uses, see renovate.json
+requires-python = "==3.14.10"
 dependencies = []
 
 [dependency-groups]

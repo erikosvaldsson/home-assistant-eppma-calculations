@@ -17,7 +17,17 @@
       "automerge": true
     },
     {
-      "description": "New Python versions wait until Home Assistant supports them",
+      "description": "Follow the Python version Home Assistant uses",
+      "matchManagers": [
+        "pep621"
+      ],
+      "matchPackageNames": [
+        "python"
+      ],
+      "overrideDatasource": "custom.home-assistant-python"
+    },
+    {
+      "description": "New Python versions are merged by hand",
       "matchPackageNames": [
         "python"
       ],
@@ -26,5 +36,14 @@
       ],
       "automerge": false
     }
-  ]
+  ],
+  "lockFileMaintenance": {
+    "enabled": true
+  },
+  "customDatasources": {
+    "home-assistant-python": {
+      "defaultRegistryUrlTemplate": "https://raw.githubusercontent.com/home-assistant/core/master/.python-version",
+      "format": "plain"
+    }
+  }
 }
