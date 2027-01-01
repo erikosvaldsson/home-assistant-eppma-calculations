@@ -115,6 +115,19 @@ custom_components/eppma_calculations/
   translations/en.json
 ```
 
+Run the tests with [uv](https://docs.astral.sh/uv/), which also installs the
+right Python version:
+
+```bash
+uv sync
+uv pip install --constraint .venv/lib/python3*/site-packages/homeassistant/package_constraints.txt pytest-homeassistant-custom-component
+uv run --no-sync pytest
+```
+
+The second step switches to the exact dependency versions that Home Assistant
+release is tested with. Renovate keeps the Python version in `pyproject.toml`
+at the one Home Assistant uses.
+
 Issues and merge requests are welcome at the
 [GitLab project](https://gitlab.com/erik.osvaldsson/home-assistant-eppma-calculations).
 

@@ -2,10 +2,12 @@ stages:
   - test
 
 .python: &python
-  image: python:3.12-slim
+  # uv installs the Python version set in pyproject.toml
+  image: astral/uv:0.14.0-trixie-slim
   before_script:
-    - pip install --quiet --no-cache-dir uv==0.11.14
     - uv sync --frozen
+    # Use the exact dependency versions this Home Assistant release is tested with
+    - uv pip install --constraint .venv/lib/python3*/site-packages/homeassistant/package_constraints.txt pytest-homeassistant-custom-component
   cache:
     key:
       files:
@@ -15,13 +17,12 @@ stages:
   variables:
     UV_PROJECT_ENVIRONMENT: .venv
     UV_LINK_MODE: copy
-    PIP_DISABLE_PIP_VERSION_CHECK: "1"
 
 pytest:
   <<: *python
   stage: test
   script:
-    - uv run pytest --junitxml=report.xml -q
+    - uv run --no-sync pytest --junitxml=report.xml -q
   artifacts:
     when: always
     reports:
